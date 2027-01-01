@@ -1,0 +1,11 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Relay.walk_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.restricted_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.four_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.small_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.leaf_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.leaf_from_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.dense_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.translated_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.equal_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
