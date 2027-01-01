@@ -1,0 +1,1285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26.4mm,top=26mm,bottom=25mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Full throughput in two-hop relay networks},
+ pdfauthor={Mack Grenfell},pdfcreator={Mack Grenfell with OpenAI Codex},
+ pdfsubject={Developed and written by OpenAI Codex under Mack Grenfell's direction. No human mathematical review or peer review.},
+ pdfkeywords={MSC 2020 94A24, degrees of freedom, Gaussian networks, rank},
+ linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Full throughput in two-hop relay networks}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.7ex plus -.6ex minus -.2ex}
+  {1.3ex plus .2ex}{\normalfont\large\bfseries\color{coal}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.2ex plus -.5ex minus -.2ex}
+  {1ex plus .2ex}{\normalfont\normalsize\bfseries\color{coal}}}
+\makeatother
+\newtheoremstyle{article}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{article}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ent}{\mathsf H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\color{coal}\bfseries #1.}\enspace}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.02}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Full throughput in two-hop relay networks\par}
+\vspace{9pt}
+{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+\vspace{13pt}
+\small\textbf{Abstract.}
+When can every source in a two-hop Gaussian network send one degree of
+freedom per antenna to its own destination? For balanced networks with
+constant real or complex gains, we give a criterion for each fixed pair of
+hop matrices. Both must be invertible. The first hop and the inverse
+second hop must have equal ranks after every finite replication of the
+ports with rational mixing on each link. The converse allows arbitrary
+strictly causal relay functions. For algebraic gains the criterion reduces
+to a finite test over the rationals. For scalar links it compares the
+polynomial identities of normalized gains on each connected component.
+The proof uses the simultaneous encoding lemma of Grenfell~\cite{G}.\par
+\endgroup
+\section{The rank criterion}\label{intro}
+User $i$ has $m_i$ antennas at each end of its connection. Relay $r$ has
+$n_r$ receive and $n_r$ transmit antennas. All dimensions are positive,
+the index sets are finite, and $\sum_i m_i=\sum_r n_r=M$. Over
+$\F=\R$ or $\C$, put $V=\bigoplus_i V_i$, $W=\bigoplus_r W_r$ with
+$V_i=\F^{m_i}$ and $W_r=\F^{n_r}$. In each use the observations are
+\[
+ S=HX+Z,\qquad Y=GR+Z',\qquad H:V\to W,\quad G:W\to V .
+\]
+The matrices are fixed and known. Source $i$ encodes only its own
+message in $X_i$, and destination $i$ decodes from $Y_i$. The messages
+are independent. Full-duplex relay $r$ computes $R_r$ from its own
+observations $S_r$ in earlier uses. There are no other links or cooperation.
+The joint noise is nonsingular Gaussian in real coordinates, i.i.d.\ across uses and independent of the messages. Each transmitting node has average
+power at most $P$. Divide rates by $s(P)=\tfrac12(\dim_{\R}\F)\log_2 P$.
+Full throughput means limiting sum degrees of freedom $M$.
+
+For positive copy counts $a_i,b_r$ and arbitrary $C_{ri}\in\Q^{b_r\times a_i}$,
+define for any $A:V\to W$
+\begin{equation}\label{copies}
+ A[C]=(C_{ri}\otimes A_{ri})_{r,i}:
+       \bigoplus_i V_i^{a_i}\longrightarrow \bigoplus_r W_r^{b_r}.
+\end{equation}
+The same scalar weight acts on the whole link block between two copies.
+
+\begin{theorem}\label{main}
+Full throughput holds if and only if $H$ and $G$ are invertible and,
+with $B=G^{-1}$,
+\begin{equation}\label{rank}
+             \rk_{\F}H[C]=\rk_{\F}B[C]\qquad\text{for every }C.
+\end{equation}
+Equivalently, under these conditions the limiting region is
+$\prod_i[0,m_i]$.
+\end{theorem}
+
+\noindent Individual blocks may be rectangular, singular or zero. The numbers
+of users and relays may differ. The copy counts in \eqref{rank} are unbounded.
+\vfill
+\noindent{\footnotesize\color{slate}
+\textit{MSC 2020}\enspace 94A24\hfill Preprint\par
+\smallskip\noindent
+Developed and written by OpenAI Codex under Mack Grenfell's direction.
+This work has had AI checks only. It has had no human mathematical review or peer review.\par}
+\newpage
+
+\subsection{What the test detects}
+For two scalar users and two scalar relays with all entries nonzero and
+both hops invertible, write
+\[
+ a=\frac{H_{11}H_{22}}{H_{12}H_{21}},\qquad
+ b=\frac{G_{11}G_{22}}{G_{12}G_{21}} .
+\]
+Both users get one degree precisely when $a,b$ are both transcendental
+or are roots of the same irreducible polynomial over $\Q$
+(Section~\ref{scalar}). Thus $\sqrt2$ and $-\sqrt2$ work. For $2$ and
+$3$ even one copy suffices to see failure. Inversion preserves the
+cross ratio in dimension two. Setting $C_{22}=1/2$ and the other three
+weights to one makes $H[C]$ singular and $B[C]$ invertible, although
+the ranks of all corresponding unweighted submatrices agree.
+
+For algebraic entries, Section~\ref{finite} gives a terminating test by
+rational linear algebra and a polynomial identity check. The input must
+specify the gains exactly in a common number field. In general, failure
+of \eqref{rank} has a finite witness, but we give no general search
+bound. Failure of the criterion implies a strict loss for that network.
+The theorem neither evaluates the smaller sum nor gives a uniform gap
+or a finite-power estimate.
+
+\subsection{Earlier work}
+Shomorony and Avestimehr introduced aligned network diagonalization,
+matching the first hop to the inverse second hop. They proved full
+degrees of freedom for almost all fully connected constant real scalar
+networks \cite[Theorem~2]{AND}. Their Theorem~3 concerns time-varying
+matrix channels. In Section~V they also note that the argument extends
+to almost all constant gains in fully connected multiple-antenna networks.
+For arbitrary scalar topologies they gave a matching
+criterion for almost all gains on the present edges
+\cite[Theorem~2 and Definition~6]{cut}. Their Corollaries~2 and~3
+give inverse-support restrictions over finite fields and an exact
+binary criterion. Our question concerns each prescribed real or complex
+assignment, including exceptional coefficients.
+
+Sun, Krishnamurthy and Jafar proved a rank-mismatch bound for two users
+and two relays and used clustering for larger networks
+\cite[Theorem~1 and Section~4.4]{SKJ}. To see the relation, group users
+in $I$ and relays in $J$ and write $m(I)=\sum_{i\in I}m_i$,
+$n(J)=\sum_{r\in J}n_r$. For invertible $G$, application of $G$
+identifies $\ker G_{I^c,J^c}$ with $\ker B_{J,I}$, extending vectors by
+zeros. Hence
+\[
+ \rk G_{I^c,J^c}=M-n(J)-m(I)+\rk B_{J,I}.
+\]
+In this balanced setting the mismatch in their bound becomes
+$\rk H_{J,I}-\rk B_{J,I}$. Their bound already charges its absolute
+value in degrees of freedom in their model. The issue here is the
+additional freedom to mix copies separately on every link.
+
+Yuan, Sun and Jafar \cite[Definition~2 and Theorem~9]{YSJ} replicate
+users with independently weighted interference blocks to bound linear
+degrees of freedom in single-hop networks. Here the test compares two
+hops for every rational choice of weights. Its necessity allows
+arbitrary strictly causal relay functions.
+
+Stotz and B\"olcskei give a discrete entropy formula for scalar
+interference channels under their hypotheses \cite[Theorem~3]{SB}.
+Anand and Kumar lift discrete superposition codes to Gaussian networks
+\cite[Theorems~3.4 and~5.2]{AK}. Shomorony and Avestimehr prove a
+finite-reading-precision reduction \cite[Theorem~3]{noise}.
+We use Grenfell's preprint \cite[Lemma~2 and its proof]{G}
+to simulate the joint noisy law exactly with a cost uniform in blocklength.
+The random projections in Section~\ref{simulation} adapt the
+finite-alphabet construction of \cite[Section~5]{G}. The scalar proof
+in Section~\ref{scalar} adapts the spanning-forest normalization and
+entropy comparisons of \cite[Section~9]{G} to a pair of matrices.
+
+\subsection{Proof plan}
+The converse needs more than a bound on the entropy of one observation.
+We will count linear images of arbitrary tuples of words drawn from a
+single finite set. Section~\ref{simulation} supplies the simulation
+that makes these counts possible. Section~\ref{suff} constructs codes
+by transferring linear constraints from $H$ to $B$. Sections~\ref{model}--\ref{private}
+prove necessity. A relay may see a quotient accessible to just one
+source. On that quotient even a bijection of signal sets need not
+respect addition. We isolate these quotients and recover the remaining
+ranks from sums involving two distinct relay indices.
+
+\section{From noisy codes to exact protocols and back}\label{simulation}
+Use independent uniform messages in a physical code of length $T$,
+Borel encoding and decoding rules, and vanishing average probability
+of error. The expected squared norm at a node, averaged over the block,
+is at most $P$. Independent coding coins, if used, are independent of
+the noise. Let
+$\mathcal C(P)$ be the closed capacity region in bits per use. Write
+$\beta=\dim_{\R}\F$ and use binary logarithms and Shannon entropy $\ent$.
+
+In a finite deterministic protocol remove the noises and the power
+constraint. Start with independent finite variables $\mathsf M_i$ of arbitrary
+laws at the sources. For round $t$, let $U_t=(S_t,Y_t)=(HX_t,GR_t)$.
+Relays still use only their own strictly past observations. Set
+\[
+          D_t=\max_c\ent(U_{c,t}),\qquad D=\sum_{t=1}^T D_t ,
+\]
+where $c$ ranges over scalar output coordinates, counting one complex
+coordinate as one scalar. Finite input supports give finite transcripts.
+
+\begin{theorem}[Causal simulation for two hops]\label{causal}
+As $P\to\infty$, $\mathcal C(P)/s(P)$ has Hausdorff limit
+\begin{equation}\label{boxes}
+ \mathcal D=\overline{\{0\}\ \cup\
+ \bigcup_{\text{finite protocols},\ D>0}
+ \ \prod_i\left[0,\frac{I(\mathsf M_i;Y_i^T)}{D}\right]} .
+\end{equation}
+There is no restriction on the number of rounds in the union.
+\end{theorem}
+
+Each ratio is at most $m_i$ by subadditivity. Thus $\mathcal D$ is
+compact and downward closed. Full sum is equivalent to containing
+$(m_i)_i$, hence to being the whole box. 
+
+\subsection{The preprint input and the correction of small errors}
+We use the following precise form of simultaneous encoding from
+\cite[Lemma~2, p.~2, and Section~3, pp.~3--4]{G}. For a finite list of
+real linear forms $L$ and any $\eps>0$, at every sufficiently large
+integer $h$ there is one finite-valued Borel function
+$f_h:[0,2^h]\to\R$, applied coordinatewise, with both properties
+\begin{align}
+ \#\{L(f_h(x)):\lfloor L(x)\rfloor=j\}&\le 2^{\eps h}
+                       &&(j\in\Z),\label{within}\\
+ L(f_h(x))=L(f_h(x'))\quad &\Longrightarrow\quad
+ |\lfloor L(x)\rfloor-\lfloor L(x')\rfloor|\le C_\eps .
+ \label{diam}
+\end{align}
+All variables lie in the indicated cube. Pad forms of different arities
+by zeros. The constant depends on the list and accuracy, uniformly in $h$.
+
+The statement of the cited lemma bounds the \emph{number} of compatible
+bins. We need their \emph{diameter}. In \cite[Section~3, (4)]{G} a
+collision with integer bin difference $a$ requires a particular event
+depending only on $a$ and the dilation. Beyond a fixed cutoff $L_0$
+the proof bounds its probability by $2^{-b'}$ with $b'>0$ fixed.
+The $\lceil 2h/b'\rceil$ independent dilations exclude all such
+differences simultaneously by a union bound over $O(2^h)$ integers.
+The final scalar combination is injective on output tuples for each
+form. Thus the construction gives \eqref{diam} with $C_\eps=L_0$.
+This is the only input we require from that preprint.
+
+\begin{lemma}\label{peel}
+Let $g$ be a globally Lipschitz probability density on $\R^d$ with
+finite second moment. For arbitrary laws $\nu_k$ supported in the
+balls about zero of radii $\delta_k=2^{-(2d+5)k}$, $k\ge1$, there
+are weights $p_k$ and, when $p_k>0$, densities $b_k$ with
+\[
+ g=\sum_k p_k(\nu_k*b_k),\qquad \sum_k p_k=1,\qquad
+                   \sum_k k p_k\le C_g .
+\]
+\end{lemma}
+\begin{proof}
+Set $r_0=g$ and recursively take
+\[
+ a_k(x)=\inf_{\|h\|\le\delta_k}r_{k-1}(x+h),\qquad
+ r_k=r_{k-1}-\nu_k*a_k .
+\]
+At $x-y$ the infimum can use $h=y$ for every $y$ in the support of
+$\nu_k$. Thus $0\le r_k\le r_{k-1}$, and the Lipschitz constants are
+at most $2^k\operatorname{Lip}(g)$. Also
+$r_k(x)\le2\delta_k\,2^{k-1}\operatorname{Lip}(g)$ since the two
+shifts together have length at most $2\delta_k$. Integrate inside
+the ball of radius $2^k$ and use the second moment of $g$ outside.
+This gives $\int r_k=O_g(2^{-2k})$. With $p_k=\int a_k$ and
+$b_k=a_k/p_k$ for positive weights, telescoping gives the identity
+and the bound on the mean by summing the tails $\int r_k$.
+\end{proof}
+
+\subsection{Simulating one use}
+Work in real coordinates and denote the joint map $(X,R)\mapsto(HX,GR)$
+by $A$ in this subsection. Write $d$ for the real output dimension.
+Use the rows of $A$ in \eqref{within}--\eqref{diam}. We may include
+any fixed finite list of extra forms on one or more copies of the
+inputs. No terminal observes these additional forms.
+
+Set $n=\lceil\tfrac12\log P\rceil$ and $L_*=2^n$. For each precision
+index $k$ take an integer $h_k\ge0$ of order $O_\eps(1+k)$ with
+$\sqrt d(C_\eps+2)2^{-h_k}\le\delta_k$. For a given physical input $x$,
+draw a vector $u$ of independent uniforms on $[0,L_*)$ and split
+\[
+               x+u=L_*J+v,\qquad J\text{ integral},\quad
+                         v\in[0,L_*)^{\dim x}.
+\]
+For each fixed $x$, $v$ is uniform on the cube. With $n$ sufficiently
+large use $w=f_{n+h_k}(2^{h_k}v)$. From each scalar of $Aw$ choose the
+least compatible bin of the corresponding row of $2^{h_k}Av$ and
+divide by $2^{h_k}$. Denote the result by $F_k(v)$. By \eqref{diam},
+\[
+                         \|F_k(v)-Av\|\le\delta_k .
+\]
+The tables have finite domain. The joint error therefore has a law
+$\nu_k$ independent of $x$.
+
+The actual exact transmission is $w+\lambda J$ with one real multiplier.
+For each row the pair of contributions before multiplication has
+countable range. Each two distinct pairs rule out at most one
+$\lambda$, so one choice separates all pairs, even over all $k$ and
+listed forms. In complex coordinates combine the two real input parts
+into one symbol. Each observer recovers its own rows of $Aw$ and $AJ$
+by countable Borel lookups. Given the common seed it can compute its
+components of
+\[
+               F_k(v)+L_*AJ-Au=Ax+F_k(v)-Av .
+\]
+
+Apply Lemma~\ref{peel} to the joint Gaussian density $g$ and these laws.
+Draw $k$ with probabilities $p_k$ before drawing $u$, and add, given
+$k$, one independent vector of density $b_k$ shared across observations.
+All random choices belong to the seed. Let $\mathcal F_{t-1}$ contain
+the messages, original coding coins and earlier seeds. Compute the
+physical input $x_t$ from the reconstructed past before using the fresh
+seed. Then for the reconstructed observation $\bar U_t$,
+\[
+ \mathcal L(\bar U_t-Ax_t\mid\mathcal F_{t-1})
+                =\sum_k p_k(\nu_k*b_k)=g
+\]
+as densities. This conditioning leaves the current dither random.
+Induction gives the exact joint law of the physical experiment for
+the entire block, even for discontinuous relay functions.
+
+\subsection{Fixing the seed}\label{freeze}
+Fixing all coins and seeds to $\omega$ leaves a deterministic exact
+protocol on the finite message set. The physical observations can be
+reconstructed locally from the exact ones and fixed constants. Let
+$\ent_\omega$ refer to randomness of the messages alone. Each real form
+on the encoded remainders at time $t$ has at most
+\begin{equation}\label{range}
+             2^{(1+\eps)(n+h_{k_t})+O(1)}
+\end{equation}
+values, by \eqref{within} and the $O(2^{n+h_{k_t}})$ bins meeting the
+range on the cube. This bound applies also to arbitrary combinations of
+slots in each listed form. For a physical output coordinate, adding the
+quotient contribution gives
+\begin{equation}\label{cost}
+ D_t(\omega)\le\beta(1+\eps)(n+h_{k_t})+O(1)+\ent_\omega(J_t).
+\end{equation}
+Here $J_t$ is the entire quotient vector. Bound it once even for complex
+outputs.
+
+Before fixing the seed, $|J_{j,t}|\le |x_{j,t}|/L_*+1$ and $L_*^2\ge P$.
+The exact law and average powers give $\sum_t\E\|J_t\|^2=O(T)$.
+Adding independent uniform noise on a centred unit cube converts each
+integer entropy to differential entropy. The Gaussian maximum entropy
+bound and Jensen's inequality over $t$ give
+$\sum_t\E_\omega\ent_\omega(J_t)\le\sum_t\ent(J_t)=O(T)$.
+Consequently
+\begin{equation}\label{extra}
+       \E_\omega\sum_{t=1}^T \big(h_{k_t}+\ent_\omega(J_t)\big)
+                             \le C_\eps T ,
+\end{equation}
+by Lemma~\ref{peel}. Constants here may depend on the listed forms but
+are independent of the code, $T$ and sufficiently large $P$.
+
+If the sum of destination error probabilities is $e=o(1)$, Markov's
+inequality gives a seed with sum of conditional errors at most $\sqrt e$
+and the sum in \eqref{extra} at most $3C_\eps T$. Thus
+$D\le T((1+\eps)s(P)+O_\eps(1))$. By Fano's inequality for rates $\rho_i$,
+\begin{equation}\label{fano}
+       (1-\sqrt e)T\rho_i-1\le I_\omega(\mathsf M_i;Y_i^T).
+\end{equation}
+If $D=0$ the right side vanishes. Otherwise divide by $T s(P)$ and
+use the bound $m_i$ on the box endpoints. Taking reliable codes, then
+large $P$, then $\eps\downarrow0$, proves the outer inclusion in
+Theorem~\ref{causal} up to vanishing distance by downward closure.
+
+\subsection{Running a finite protocol over noise}
+Fix a protocol with $D>0$ and $\eta>0$. Run $k=\lceil(\log P)^2\rceil$
+independent copies using
+\[
+ l_t=\left\lceil\frac{k(D_t+2\eta)}{s(P)}\right\rceil
+\]
+channel uses for round $t$. Let $B_0\ge1$ bound all node input norms
+in the protocol, with bounded default actions on impossible histories.
+Each node sends in use $a$ of this round
+\[
+              \frac{\sqrt P}{k B_0}\sum_{b=1}^k\theta_{t,a,b}x_{t,b},
+\]
+where $x_{t,b}$ is its protocol input using estimated past observations.
+Use common weights at all nodes, sampled independently across indices
+uniformly on the unit ball of $\F$. Power holds pointwise.
+
+In the ideal execution each scalar output word has a typical set of
+size at most $2^{k(D_t+\eta)}$ and probability tending to one. Fix a
+true typical word and a different competitor. Condition on all weights
+in one use except one where their symbols differ. The probability that
+the unscaled sums differ by at most $2k^2B_0/\sqrt P$ is bounded by
+$Ck^{2\beta}2^{-s(P)}$ by interval length or disk area, using the fixed
+positive minimum gap of the finite alphabet. Singleton alphabets need
+no comparison. Independence across uses and a union bound over rivals
+give probability at most
+\[
+    2^{k(D_t+\eta)-l_t(s(P)-O(\log k))}\le 2^{-k\eta/2}
+\]
+for large $P$. With probability tending to one every noise scalar has
+norm at most $k$, by the second moment bound over $O(k)$ uses. Search
+for a unique typical word within that tolerance in every scaled use.
+Until the first error the inputs agree with the ideal ones. A union
+bound on ideal failures over finitely many rounds and coordinates
+therefore suffices. Averaging fixes deterministic weights with joint
+transcript error $o(1)$.
+
+Reset all nodes between repetitions of this simulation. Each repetition
+defines one use of a memoryless channel with finite input letters
+$(\mathsf M_i)^{[k]}$ and estimated transcript arrays $\widehat Y_i$. Fano on
+the fixed protocol alphabet bounds the conditional entropy of the
+ideal array given its estimate by $o(k)$. Hence
+\[
+ I((\mathsf M_i)^{[k]};\widehat Y_i)\ge k I(\mathsf M_i;Y_i^T)-o(k).
+\]
+Use independent random outer codebooks, with letters drawn independently
+from the respective product laws. For fixed transmitted indices, averaging
+over the other books gives the memoryless marginal channel at each
+destination. A competing word in its own book is independent of the
+output. Joint typicality decoding thus attains every strictly smaller
+positive rate per repetition, using one random word for a zero rate.
+Summing expected errors fixes books working for all users. This outer
+step gives arbitrarily small error at each fixed sufficiently large $P$.
+
+Divide by $s(P)\sum_t l_t$ and let $P\to\infty$. Since $s(P)/k\to0$,
+the denominator per copy tends to $D+2T\eta$. Let $\eta\downarrow0$.
+Each box is approached at every sufficiently large power. A finite net
+from the union approximates its compact closure, proving the remaining
+Hausdorff inclusion and Theorem~\ref{causal}.
+
+\section{Achievability by transfer of linear constraints}\label{suff}
+Assume invertibility and \eqref{rank}. We will make the relay outputs
+equal to $B$ applied to separate transformed user symbols. The second
+hop then undoes $B$. The issue is to retain enough independent rational
+coordinates at every user with the same transformations at the relays.
+
+\subsection{Two linear algebra facts}
+Given a finite list of scalars in $\F$ and $\eps>0$, there are nonzero
+finite-dimensional rational spaces $T\subseteq T^+\subset\F$ such that
+$T^+$ contains every listed multiple of $T$ and
+$\dim_\Q T^+\le(1+\eps)\dim_\Q T$. Indeed the spans of monomials of
+degree at most $j$, including one, have at most polynomial dimension
+growth. Some consecutive pair has the required ratio. We can increase
+both dimensions by the same arbitrary integer factor, taking direct
+sums of scalar multiples with multipliers linearly independent over the
+countable field generated by all fixed data and bases.
+
+Apply this to entries of $H$. Put $t=\dim_\Q T$,
+$\mathcal X_i=T^{m_i}$ and $\mathcal S_r=(T^+)^{n_r}$. For $A=H,B$
+consider all rational-linear maps $g_i:\mathcal X_i\to V_i$ and
+$f_r:\mathcal S_r\to W_r$ satisfying
+\begin{equation}\label{constraints}
+        A_{ri}g_i(x)=f_r(H_{ri}x)\qquad (x\in\mathcal X_i).
+\end{equation}
+Their families form a finite-dimensional $\F$-space by operations on
+their values.
+
+\begin{lemma}\label{transfer}
+For each rational subspace $J\subseteq\mathcal X_i$ the $\F$-span of
+all $g_i(J)$ has the same dimension for $H$ and $B$. This dimension
+is at least $\dim_\Q J/t$.
+\end{lemma}
+\begin{proof}
+Use as unknown columns the values of the $g_j$ on rational bases.
+At each $r$ take a basis of all rational relations among $H_{rj}x$ for
+these basis vectors. The vectors $A_{rj}g_j(x)$ must respect exactly
+these constraints to define a map on the incoming span, which then
+extends to $\mathcal S_r$. The resulting system on columns is $A[C]$
+with coefficients independent of $A$. Zero copy counts here and below
+can be padded by zero rows or columns, subtracting the known free
+dimension for added columns.
+
+For a basis $z_1,\ldots,z_k$ of $J$, take $k$ independent copies of
+this system. The image under $\sum_{p=1}^k g_i^{(p)}(z_p)$ is the
+desired span by linearity over $\F$. Its dimension is the difference
+of nullities before and after requiring this sum to vanish. The new
+equation acts by the same rational row on the copy indices of each
+antenna at $i$. Parametrize its kernel by a rational basis on those
+indices. The substituted system is again of the form $A[C']$ with
+common coefficients. Thus \eqref{rank} preserves both nullities.
+The case $J=0$ is immediate.
+
+For $H$ the inclusions solve \eqref{constraints}. An $e$-dimensional
+$\F$-subspace injects into $e$ suitable coordinate positions, so its
+intersection with $\mathcal X_i$ has rational dimension at most $et$.
+Apply this to the span containing $J$.
+\end{proof}
+
+The next lemma is a bounded-defect version of a matrix space criterion
+from noncommutative rank theory. See \cite{IQS} for the general context.
+\begin{lemma}\label{stack}
+Let $\mathcal L$ be a rational space of maps $\Q^a\to\Q^b$. Suppose
+$\dim\mathcal L(U)\ge\dim U$ for all rational subspaces $U$, where
+$\mathcal L(U)$ is the span of their images under all maps in $\mathcal L$. For each $n$ an $n\times n$
+array of maps in $\mathcal L$ has kernel dimension at most $a^2$ for
+a suitable choice of blocks. Finitely many such choices can be made
+simultaneously when the spaces are given by linear parametrizations
+with the same list of rational parameters per block.
+\end{lemma}
+\begin{proof}
+The inequality extends to $\C$. Otherwise maximize
+$\dim U-\dim\mathcal L(U)$ there, extending the maps by scalars.
+The dimension formula and
+$\mathcal L(U\cap U')\subseteq\mathcal L(U)\cap\mathcal L(U')$
+show that sums of maximizers are maximizers. The unique largest
+maximizer is fixed by every automorphism of $\C$ over $\Q$. Its reduced
+row echelon basis is rational. Indeed a nonrational algebraic element
+can be moved to a conjugate, and a transcendental element can be
+translated in a transcendence basis, extending the maps to algebraic
+closures. A positive maximum would therefore contradict the hypothesis.
+
+Take all $p$ parameters of the array algebraically independent, using
+a separate list in each block. If the kernel has dimension $k$, take
+a vector $x$ in it with $k$ further independent transcendental
+coefficients in a basis over the parameter field. The parameters and
+$x$ together have transcendence degree $p+k$, since they recover these
+coefficients. If the $n$ blocks of $x$ span dimension $e$, their entries
+alone have transcendence degree at most $ae+ne$ by choosing $e$ blocks
+and expansion coefficients. Over the field of these entries the kernel
+equations impose at least $ne$ independent linear conditions on the
+parameters. Each block row has image $\mathcal L(\spn\{x_j\})$ of
+dimension at least $e$ as its parameters vary. Thus
+\[
+                  p+k\le ae+ne+p-ne,\qquad k\le a^2 .
+\]
+Choose a nonzero minor witnessing each required lower rank bound.
+Their product is a nonzero polynomial, so some rational specialization
+works simultaneously.
+\end{proof}
+
+\subsection{A simultaneous transmission scheme}
+Choose a basis $(g_{i,\ell},f_{r,\ell})_\ell$ of solution families of
+\eqref{constraints} for $A=B$. Apply the monomial construction again,
+now to all coordinates of the $g_{i,\ell}$ on the chosen bases. Denote
+the resulting spaces by $L_0\subseteq L_0^+$ with dimensions $l$ and
+at most $(1+\eps)l$. Make $l/t$ large and put $q=\lfloor l/t\rfloor$.
+Use common parameters for all users in the maps on $\mathcal X_i^q$
+\begin{equation}\label{gmap}
+   (x_j)_{j=1}^q\longmapsto \sum_{j,\ell}w_{j,\ell}g_{i,\ell}(x_j),
+                   \qquad w_{j,\ell}\in L_0 .
+\end{equation}
+\noindent Their values lie in $(L_0^+)^{m_i}$.
+
+For a rational subspace $U$ of the domain let $J$ span its slot
+projections. Then $\dim_\Q U\le q\dim_\Q J$. A basis of the $\F$-span
+of all $g_{i,\ell}(J)$ can be chosen from individual images of vectors
+in actual slot projections. Turn on only the corresponding parameter
+in \eqref{gmap} and vary it in $L_0$. The rational span of the images
+of $U$ contains one copy of $L_0$ along each such basis vector. These
+copies are independent by $\F$-linear independence. Lemma~\ref{transfer}
+therefore bounds the rational dimension below by
+$l\dim_\Q J/t\ge\dim_\Q U$.
+
+By Lemma~\ref{stack}, an $n\times n$ array of \eqref{gmap} has, for
+every user simultaneously, rational kernel dimension at most
+$c_i=(qt m_i)^2$. Fix the array and take independent uniform digits
+in $\{0,\ldots,D_0-1\}$ in rational bases of all $nq$ slots of all users.
+The following two steps form one batch.
+
+\topic{First hop}
+All users combine their $nq$ vectors with the same scalar coefficients,
+linearly independent over the countable field generated by the fixed
+bases and channel data. Each relay can separate its $nq$ individual
+sums in $\mathcal S_r$ by independence. In each scalar coordinate
+their combined entropy is at most
+\[
+                    nq(1+\eps)t\log D_0+O(1).
+\]
+Indeed in a rational basis of $T^+$ each coordinate of a sum has fixed
+denominator and numerator of size $O(D_0)$.
+
+\topic{Second hop}
+Each relay applies the same array with $f_{r,\ell}$ replacing
+$g_{i,\ell}$ to its separated sums. For each input slot the identity
+\[
+  f_{r,\ell}\Big(\sum_i H_{ri}x_i\Big)
+       =\sum_i B_{ri}g_{i,\ell}(x_i)
+\]
+follows from rational linearity and \eqref{constraints}. Weighting and
+adding shows that the relay vector in each output block is $B$ applied
+to the corresponding user outputs of \eqref{gmap}. Combine the $n$
+blocks with new common scalar coefficients independent over the field
+enlarged by the array and all basis values. Since $GB=I$, each
+destination separates its own stacked output. Its scalar cost is at
+most $n(1+\eps)l\log D_0+O(1)$ by the same denominator bound in $L_0^+$.
+Its information about the message digits is at least
+$(nqt m_i-c_i)\log D_0$. Condition on all digits outside a maximal
+independent set of rational columns of its stacked map. The remaining
+digits are recovered injectively.
+
+Launch $s$ independent batches in $s+1$ rounds, relays forwarding
+the preceding batch with idle symbols at the ends. Since $qt\le l$,
+\eqref{boxes} gives, on taking $D_0\to\infty$ with all spaces and
+the array fixed, simultaneous lower bounds
+\[
+              \frac{s}{s+1}\,\frac{nqt m_i-c_i}{n(1+\eps)l}.
+\]
+Choose $\eps$ small, then $l/t$ large, then $n$ large for those fixed
+spaces, and finally $s,D_0$ large. The bounds approach $m_i$. This
+proves sufficiency.
+
+\newpage
+\section{Finite sets from codes at full throughput}\label{model}
+For necessity, take reliable codes approaching full sum at powers
+tending to infinity. In the simulation we may require
+\eqref{range} for any fixed finite list of linear forms. Put
+$N=T s(P)$ and take $\eps\downarrow0$ sufficiently slowly that the
+precision thresholds hold and $C_\eps T=o(N)$ in \eqref{extra}. Use
+the seeds selected in Section~\ref{freeze}. In the resulting protocols
+write $X,S,R,Y$ for \emph{whole sequences} of exact transmissions and
+observations. Thus $S=HX$, $Y=GR$, and $R_r$ is a deterministic function
+of $S_r$. All spatial maps act separately at each time.
+
+Include each scalar of $X,S,R,Y$ in the list, by realification on
+the exact inputs $(X,R)$. By \eqref{range} and \eqref{extra} every such
+scalar sequence has entropy at most $N+o(N)$. The message variables
+remain independent. By \eqref{fano} and the individual bounds,
+$I(\mathsf M_i;Y_i)\ge m_iN-o(N)$ for all $i$. Independence and the chain rule
+give
+\[
+ MN-o(N)\le\sum_i I(\mathsf M_i;Y_i)\le I((\mathsf M_i)_i;Y)\le\ent(Y).
+\]
+Indeed conditioning on earlier independent messages can only increase
+each information term. Keeping independent rows gives
+$\ent(Y)\le\rk(G)(N+o(N))$ and
+$\ent(Y)\le\ent(S)\le\rk(H)(N+o(N))$. Both hops are invertible.
+
+Write $B=G^{-1}$, so $R=BY$. Since other sources are independent and
+relays have no other inputs, $\mathsf M_i\to X_i\to Y_i$ is a Markov chain.
+Data processing gives
+$I(X_i;Y_i)\ge m_iN-o(N)$. Combining this with the scalar bounds gives
+\begin{equation}\label{pairent}
+ \ent(U)=m_iN+o(N) \qquad \big(U=X_i,\ Y_i\ \text{or}\ (X_i,Y_i)\big).
+\end{equation}
+The joint pair $(X,Y)$ has entropy
+$MN+o(N)$ because the $X_i$ are independent and $Y$ is determined by
+$X$. Invertibility gives the same entropy for $S$ and $R$. The scalar
+bounds at each relay and $R_r$ being determined by $S_r$ imply
+\[
+ \ent(U)=n_rN+o(N) \qquad \big(U=S_r,\ R_r\ \text{or}\ (S_r,R_r)\big).
+\]
+
+Let $P_i$ and $\pi_r$ be the coordinate projections on $V$ and $W$,
+viewed as endomorphisms, and define
+\[
+ Q_r^A=A^{-1}\pi_r A\quad(A=H,B).
+\]
+On pairs use $P_i$ on both entries and $Q_r=(Q_r^H,Q_r^B)$. Each
+family sums to the identity and its distinct members have zero product.
+Write superscripts $H,B$ for first and second projections of sets or
+components of paired maps.
+
+\begin{lemma}[Finite model]\label{modellemma}
+Prescribe finitely many $\F$-linear maps $F$ on finite direct sums
+$V^a$, on either side. There are scales $L\to\infty$ and sets $E$ of
+sequence pairs $(X,Y)$ with the following properties.
+\begin{enumerate}
+\item $|E|=L^{M+o(1)}$, $|P_iE|=L^{m_i+o(1)}$ and
+$|Q_rE|=L^{n_r+o(1)}$. In each of these sets every fibre over either
+entry has size at most $L^{o(1)}$.
+\item For each prescribed map on side $A$,
+\[
+                  |F((E^A)^a)|\le L^{\rk F+o(1)}.
+\]
+Every fibre of the corresponding map from $E^a$ to this image has
+size at most $L^{aM-\rk F+o(1)}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Before the simulation include the real rows of every requested probe
+on $a$ copies of $X$, or on $a$ copies of $GR$ for the second side.
+Include all original coordinate rows. These are fixed forms, padded by
+zeros as needed. They use the same scalar encoder at each time across
+all slots. The preliminary proof of invertibility uses only original
+coordinates. We may run the argument again after choosing maps that
+depend on the inverses.
+
+For each fixed experiment approximate the finite law of
+$(X,Y,J^T)$ on its support by a rational law. Here $J^T$ is the whole
+integer quotient transcript. Take a joint type class of length $u$,
+a sufficiently large multiple of the denominator, and project to the
+pair to obtain $E$. Set $L=2^{uN}$. For any coordinatewise function
+the type class maps onto its entire image type class. Permutations
+of positions act transitively there and give equal fibre sizes. The
+multinomial formula counts an image of entropy $h$ by
+$2^{u(h+o(N))}$, choosing the approximation and then $u$ after the
+experiment for the finitely many counts. Apply this to \eqref{pairent}
+and the other entropies above. The $Q_r$ pair is isomorphic on each
+side to the corresponding $(S_r,R_r)$ pair. Ratios of counts give
+the first assertion.
+
+For the second assertion, words in a Cartesian power need have no
+prescribed joint type. Lift each word separately to a joint type word.
+By \eqref{extra}, $\ent_\omega(J^T)=o(N)$, so there are only
+$2^{o(uN)}$ choices for all $a$ quotient words together. Fix them.
+Their contribution to every linear form is fixed. At each time the
+same frozen precision is used in all $u$ positions and all slots.
+Bound \eqref{range} holds on the whole cube, hence for each scalar
+output of $F$ the log count, including quotients, is at most
+\[
+ o(uN)+u\beta\sum_{t=1}^T\big((1+\eps)(n+h_{k_t})+O(1)\big)
+                                      =uN+o(uN).
+\]
+Keep $\rk F$ independent rows over $\F$. To bound a fibre, complete
+these rows to an injection by $aM-\rk F$ original scalar coordinates.
+Each costs at most one power of $L$ up to $L^{o(1)}$. Lifting the
+recovered entries to pairs costs only $L^{o(1)}$ by part~1.
+\end{proof}
+
+Say a set has \emph{exponent} $d$ if its cardinality is $L^{d+o(1)}$.
+A subset is called dense here if it has the same exponent as its
+ambient set. Its relative density may tend to zero. On every dense
+subset of $E^a$ the image under a prescribed map on either side has
+exponent exactly its rank, by the fibre bound. We fix one test $C$.
+All the maps below, including projections in fixed bases of quotients
+and complementary coordinate rows, can be listed in advance from
+$H,B,C$. The sets may depend on this test.
+
+\section{Recombining user and relay coordinates}\label{recombine}
+Consider a fixed finite tree whose leaves are independent variables
+in a dense subset $E'\subseteq E$. Each internal vertex combines its
+children by one of
+\[
+           (z_i)_i\longmapsto\sum_iP_i z_i,\qquad
+           (z_s)_s\longmapsto\sum_sQ_s z_s .
+\]
+Project the root by $Q_r$, giving a sum $\sum_\ell T_\ell z_\ell$
+with one product of projections per leaf.
+
+\begin{lemma}\label{tree}
+For a dense set of leaf tuples every internal value lies in $E'$.
+For each subset $I$ of leaves,
+\begin{equation}\label{equal}
+ d_H(I):=\dim_\F\sum_{\ell\in I}\im T_\ell^H
+       =\dim_\F\sum_{\ell\in I}\im T_\ell^B=:d_B(I).
+\end{equation}
+On a dense set of $I$-tuples their paired partial sums have exponent
+at most this common dimension.
+\end{lemma}
+\begin{proof}
+Form nested sets $E'=E_0\supseteq E_1\supseteq\cdots$ up to tree
+depth. At each step, for each of the $p$ projections $P_i,Q_s$, say
+$D$, discard from $E_{h-1}$ all points in fibres smaller than
+$|E_{h-1}|/(2p|DE_{h-1}|)$. At most half the points in total are
+lost. A surviving point has at least $L^{M-a-o(1)}$ preimages of its
+projection in the preceding set if the one-sided rank is $a$.
+
+Choose a root from the last set. Choose each child in the preceding
+set with its designated projection equal to that of the parent. Repeat
+down the tree. The children recombine to their parent, so distinct
+choices give distinct leaf tuples. The outgoing ranks at each split
+sum to $M$. For $k$ leaves the exponent is therefore
+$M+\sum_{\rm edges}(M-a)=kM$.
+
+Fix the leaves outside $I$ at a value retaining a dense set of
+$I$-tuples by averaging. Their partial sums belong to a translate of
+$Q_rE'$. The two entries have exponents $d_H(I),d_B(I)$ by
+Lemma~\ref{modellemma}, and the translate has fibres of size at most
+$L^{o(1)}$ over either entry. Thus the exponents agree with each other
+and with the paired exponent.
+\end{proof}
+
+A single split by $P_i$ gives equality of the ranks of any concatenation
+of blocks within a row of $H$ and $B$, since
+$A Q_r^A P_i=\pi_r A P_i$. To obtain the weighted tests we must pass
+from sums on dense subsets to sums with independent arguments.
+
+\subsection{A counting lemma for restricted sums}
+We use the following elementary graph argument in an abelian group.
+\begin{lemma}\label{walk}
+Suppose two vertex sets have exponent $a>0$ and a bipartite graph has
+edge exponent $2a$. If the sums $x+y$ on its edges have exponent at
+most $a$, there are subsets of both sides retaining edge exponent $2a$
+whose \emph{entire} sumset has exponent $a$.
+\end{lemma}
+\begin{proof}
+Pad the parts with isolated vertices to size $N_0=L^{a+o(1)}$. Delete
+edges at left vertices of degree below half the original average.
+The remaining density $\gamma=L^{-o(1)}$ leaves all positive left
+degrees at least $\gamma N_0/2$. For a uniformly chosen right vertex
+its neighbourhood $U$ has size at least $\gamma N_0/2$ with probability
+at least $\gamma/2$. Call an ordered left pair bad if it has fewer
+than $\gamma^6N_0/10^6$ common neighbours. The expected number of bad
+pairs in $U$ is at most $\gamma^6N_0^2/10^6$. By Markov choose such a
+large $U$ with at most $\gamma^5N_0^2/10^5$ bad pairs.
+
+Remove from $U$ any vertex with more than $\gamma|U|/32$ bad partners
+there. Fewer than $|U|/4$ are lost by the two bounds on $U$. Keep
+right vertices with at least $\gamma|U|/8$ remaining neighbours.
+At least $\gamma |U| N_0/4$ edges survive. Between any two selected
+opposite endpoints $x,y$ there are at least $\gamma|U|/16$ choices of
+a neighbour $x'$ of $y$ good with $x$, then at least
+$\gamma^6N_0/10^6$ common neighbours $y'$ counted before filtering the
+right vertices. Only the endpoints must survive the filters. Thus
+there are $L^{2a+o(1)}$ walks $x,y',x',y$ using original edges.
+
+For fixed endpoints the three edge sums determine the walk. Their
+alternating sum is $x+y$. Choose one endpoint pair per distinct sum.
+The corresponding triples are disjoint, out of at most $L^{3a+o(1)}$
+triples. This gives the upper bound, and translating one selected part
+gives the lower bound.
+\end{proof}
+
+We also use two sumset estimates. Ruzsa's triangle inequality
+$|X-Z|\,|Y|\le |X-Y|\,|Y-Z|$ follows by fixing one representation
+$x-z$ per difference and recording $(x-y,y-z)$ for every $y$.
+If $|X-X|\le K|X|$, then
+\begin{equation}\label{plun}
+                    |pX-qX|\le K^{p+q}|X|
+\end{equation}
+for nonnegative integers $p,q$, with $pX$ denoting repeated addition.
+Apply the Pl\"unnecke--Ruzsa inequality \cite[Theorem~1.2]{Petridis}
+to $-X,X$ when $p+q>1$. The other cases are immediate for nonempty $X$.
+
+\subsection{Leaves with distinct relay indices}
+Take the tree with splits $P,Q,P$ from root to leaves and then project
+the root by $Q_r$. Its leaf maps are
+\[
+                         T_{isj}=Q_rP_iQ_sP_j .
+\]
+Call a leaf off-diagonal when $s\ne r$. Removing any one such leaf
+leaves a sum map of rank $d=n_r$ on each side. Indeed the sum of all
+the maps is $Q_r$, and at fixed $s\ne r,j$ we have
+$\sum_iQ_rP_iQ_sP_j=0$. Thus the removed image is contained in the
+span of the others.
+
+\begin{lemma}\label{double}
+There exists one dense $E_*\subseteq E$ such that for every off-diagonal
+leaf $T$ in every row, with common one-sided rank $a$,
+\[
+                  |TE_*|,\ |TE_*-TE_*|=L^{a+o(1)} .
+\]
+\end{lemma}
+\begin{proof}
+Start with any dense $E'\subseteq E$ and one such leaf of positive
+rank. Rank zero gives the zero pair. Write $x=Tz$ and $y$ for the
+sum of the remaining $k-1$ leaves. On the original variables $z$ and
+the tuple of other leaves, the relation $x+y\in Q_r E'$ has density
+$\rho=L^{-o(1)}$ by Lemma~\ref{tree}. For two independent choices of
+each variable, the probability of the relation at all four corners is
+at least $\rho^4$, by Cauchy--Schwarz in each variable. Fix a base
+corner retaining a dense set of opposite tuples.
+
+If $x_0,y_0$ are the base contributions, the mixed corners put
+$x$ in $Q_r E'-y_0$ and $y$ in $Q_r E'-x_0$. Their first entries have exponents $a,d$ by the finite
+model, so the pairs do too. Discard $x$ values with fewer than half
+the average number of retained original tuples per $x$. At least half
+of the tuples remain. Every surviving $x$ has at least
+$L^{kM-a-o(1)}/|E'|^{k-1}=L^{M-a-o(1)}$ preimages in $E'$.
+By Lemma~\ref{modellemma} the multiplicities of $x$ and $y$ on their
+respective variables are at most $L^{M-a+o(1)}$ and
+$L^{(k-1)M-d+o(1)}$. Hence there are $L^{a+d+o(1)}$ distinct edges
+$(x,y)$.
+
+Partition the $y$ values by their first entry modulo $\im T^H$ in
+$\im Q_r^H$. The quotient map on the other leaves has rank $d-a$,
+so there are at most $L^{d-a+o(1)}$ parts. In one part the first
+entries of $y$ and of the edge sums $x+y$ lie in an affine translate
+of the $a$-dimensional direction $\im T^H$, coordinatewise on sequences.
+Choose $a$ spatial coordinates injecting this direction. The counts
+for these probes on the complementary sum and the total sum are at
+most $L^{a+o(1)}$. The mixed corner for $y$ and the sum corner for
+$x+y$ give small fibres over these entries. Thus in each part both
+the $y$ values and the restricted sums number at most $L^{a+o(1)}$.
+
+Some part has at least $L^{2a-o(1)}$ edges. Apply Lemma~\ref{walk} to
+the distinct paired contributions there, obtaining sets $X_0,Y_0$ of
+exponent $a$ with sumset of exponent $a$. Ruzsa's inequality gives
+$|X_0-X_0|\le |X_0+Y_0|^2/|Y_0|$. Pull $X_0$ back to $E'$ under $T$.
+The preimage estimates ensure density. Repeat for the finitely many
+leaves and rows. Earlier upper bounds persist under restriction, and
+the finite model preserves the lower bounds.
+\end{proof}
+
+\subsection{Rational combinations of the leaf maps}
+For fixed $r$ let $\mathcal T_r$ denote the list of off-diagonal leaf
+maps, and put
+\[
+       A_r=\sum_{T\in\mathcal T_r}TE_* ,\qquad
+       u_r=\dim_\F\sum_{T\in\mathcal T_r}\im T^H .
+\]
+The sum uses independent arguments. Its empty value is $\{0\}$.
+Lemma~\ref{tree} gives the same $u_r$ on the other side. We claim
+\begin{equation}\label{sum}
+        |A_r|,\ |A_r^H|,\ |A_r^B|,\ |A_r-A_r|=L^{u_r+o(1)} .
+\end{equation}
+Let $\mathcal A=\prod_{T\in\mathcal T_r} TE_*$ and let $f$ add the
+entries. Lemma~\ref{double} gives
+$|\mathcal A-\mathcal A|\le L^{o(1)}|\mathcal A|$.
+By Lemma~\ref{tree} applied to $E_*$, a dense set of off-diagonal
+leaf tuples has paired sums of exponent at most $u_r$. Its image
+$S_0$ in $\mathcal A$ is dense, since the multiplicity of a product
+point is at most $\prod_T L^{M-\rk T^H+o(1)}$.
+
+For $\mathcal B=\mathcal A$ or $\mathcal A-\mathcal A$, choose one
+preimage $a_y\in\mathcal B$ per $y\in f(\mathcal B)$. The data
+$(a_y-s,f(s))$ determine $y$, hence $a_y$ and then $s$. Thus
+\[
+       |f(\mathcal B)|\,|S_0|\le |\mathcal B-\mathcal A|\,|f(S_0)|.
+\]
+By \eqref{plun} the first factor on the right is at most
+$L^{o(1)}|\mathcal A|$ in both cases. This proves both upper bounds.
+Lemma~\ref{modellemma} gives the projected lower bounds, and translation
+gives the difference lower bound. This proves \eqref{sum}.
+
+Every fixed $pA_r-qA_r$ now has exponent at most $u_r$. Any one
+fibre over its first entry has at most $L^{o(1)}$ points. Translate
+it by one representative of each first entry of $A_r$. The translates
+are disjoint and lie in $(p+1)A_r-qA_r$, so \eqref{sum} gives the
+bound. The same holds over the second entry.
+
+\par\penalty-300
+\begin{corollary}\label{joint}
+Consider finitely many outputs, each a rational linear combination
+of off-diagonal leaf maps from one row applied to variables in $V$.
+Rows may differ between outputs and variables may repeat anywhere.
+With the same coefficients and variable identifications, the joint
+linear maps on the two sides have equal rank.
+\end{corollary}
+\begin{proof}
+Let the variables range independently in $E_*$, one per distinct
+argument. In each output clear denominators. Every individual $TE_*$
+lies in a translate of $A_r$ by fixing the other terms. Thus the output
+lies, up to a translation and nonzero scaling, in a fixed sum and
+difference of $A_r$. Its fibres over either entry are small, even
+when variables repeat. Multiply the fibre bounds across outputs.
+The two projected joint images must have equal exponents, which are
+their ranks by Lemma~\ref{modellemma}.
+\end{proof}
+
+\section{Eliminating the private quotients}\label{private}
+Fix $A=H$ or $B$ and for this section write $Q_s=Q_s^A$. Define
+\[
+ D_{ri}=W_r\Big/\sum_{j\ne i}A_{rj}V_j,\qquad
+ p_{ri}:V_i\to D_{ri}
+\]
+by composing $A_{ri}$ with the quotient map. Only source $i$ affects
+this quotient. Its dimension is the same for both arrays by the
+single-split case of Lemma~\ref{tree}. The map from $W_r$ to
+$\bigoplus_i D_{ri}$ is onto, since each $A_{ri}V_i$ covers its own
+quotient and vanishes in the others. Composing all row quotients with
+the invertible $A$ gives a surjection, so each
+$V_i\to\bigoplus_r D_{ri}$ is onto as well.
+
+Identify $P_iV$ with $V_i$. We have
+\begin{equation}\label{privateid}
+ p_{ri}P_iQ_s=\mathbf1_{r=s}p_{ri}P_i,\qquad
+ U_i:=\bigcap_r\ker p_{ri}=\sum_{s,\,j\ne i}\im P_iQ_sP_j .
+\end{equation}
+The first identity follows because $p_{ri}P_i$ is a quotient of the
+$r$th row of $A$. It implies that the sum on the right lies in $U_i$.
+Conversely, let a functional $\ell$ on $V_i$ annihilate the sum.
+Then $\ell P_iQ_s$ factors through the $s$th row of $A$ and vanishes
+on every other source $V_j$, $j\ne i$. Its row functional therefore
+descends to $D_{si}$. Summing over $s$ shows that $\ell$ annihilates
+$U_i$. This proves the second identity by duality.
+
+Project the output of $A[C]$ to the copied private quotients by a map
+$\Pi$. Joint surjectivity at each input gives
+\[
+ \rk A[C]=\sum_{r,i}\dim D_{ri}\,\rk C_{ri}
+                      +\rk\big(A[C]\big|_{\ker(\Pi A[C])}\big).
+\]
+Indeed the sum is $\rk(\Pi A[C])$, and the second image is precisely
+$\im A[C]\cap\ker\Pi$. It remains to compare the second terms.
+
+At input $i$ the tuples in this kernel are those with copied
+$p_{si}$-values in $\ker C_{si}\otimes D_{si}$ for every $s$.
+Use independent variables $z\in V$ for the following generators,
+with a separate variable for each choice of indices and basis vector.
+\begin{align*}
+ &e\otimes P_iQ_sP_j z
+     &&\text{for standard copy vectors $e$, all $s$ and $j\ne i$},\\
+ &v\otimes P_iQ_sP_j z
+     &&\text{for $v$ in a rational basis of $\ker C_{si}$, all $s,j$}.
+\end{align*}
+Rational kernel bases remain bases over $\F$. The first family covers
+all copies of $U_i$ by \eqref{privateid}. The second covers the allowed
+values in quotient $s$ independently, since $p_{si}P_iQ_s=p_{si}P_i$
+is onto and all other quotient values vanish. Thus these generators
+give a surjective parametrization of the required domain.
+
+Identify each output $W_r$ with its summand in $V$ by $A^{-1}$. The
+second family contributes
+\[
+                     C_{ri}v\otimes Q_rP_iQ_sP_j z
+\]
+in row $r$, zero when $r=s$. The first has the same expression with
+$e$ in place of $v$. When $r=s$ here we have $i\ne j$, hence
+\[
+                 Q_rP_iQ_rP_j=-\sum_{s'\ne r}Q_rP_iQ_{s'}P_j
+\]
+by $P_iP_j=0$. Every output copy is now a rational combination covered
+by Corollary~\ref{joint}. The parametrizations use identical formal
+coefficients and the same sharing of variables for $H,B$. Their ranks
+agree. Adding the private ranks proves \eqref{rank} for the chosen
+test. Since the test was arbitrary, this finishes Theorem~\ref{main}.
+
+\section{A finite test for algebraic gains}\label{finite}
+Assume the entries lie in a specified number field $K\subset\F$ of
+degree $d$ over $\Q$. After the invertibility checks, replace each
+scalar in $H,B$ by its rational $d\times d$ multiplication matrix in
+one fixed basis of $K$. Denote the arrays by $\widehat H,\widehat B$.
+
+\begin{theorem}\label{algebraic}
+For invertible hops over $K$, full throughput holds if and only if
+there exist invertible rational matrices $S_r,T_i$ of sizes $dn_r,dm_i$
+respectively such that
+\begin{equation}\label{iso}
+                   S_r\widehat H_{ri}=\widehat B_{ri}T_i
+                          \qquad\text{for all }r,i .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Rank over $K$ agrees with rank over $\F$ by minors. Restricting scalars
+to $\Q$ multiplies every test rank by $d$, since rational mixing
+commutes with this restriction. Thus \eqref{iso} implies \eqref{rank}
+by applying the changes on every copy.
+
+Conversely regard the rational arrays as representations of the
+directed bipartite graph with an arrow from each user to each relay.
+A representation assigns vector spaces to vertices and maps to arrows.
+A morphism assigns linear maps at vertices commuting with all arrows.
+We use the Hom characterization of isomorphism due to Auslander
+\cite[Proposition~1.5]{Aus}. See also Forbregd, Nornes and Smal\o{}
+\cite{FNS} and the rank criteria of Derksen, Klep, Makam and
+Vol\v ci\v c \cite[Theorem~3.1 and Proposition~3.2]{DKMV}. We give
+the multiplicity argument to specify the tests used.
+
+For every finite rational representation $Z$ we have
+\begin{equation}\label{hom}
+       \dim_\Q\Hom(Z,\widehat H)=\dim_\Q\Hom(Z,\widehat B).
+\end{equation}
+Indeed for target $A$ use the images of user basis vectors as unknown
+columns. At each relay choose a basis of the relations among the
+incoming vectors $Z_{ri}e$ for those basis vectors $e$. The images
+under $A_{ri}$ of the unknown columns must satisfy these relations,
+giving a system $A[C]$ depending on $Z$ through $C$. This suffices
+to define the relay map on the incoming span. A complement has a free
+map to the target relay space, contributing the same dimension for
+both targets. The restricted rank equality proves \eqref{hom}.
+
+Split the two targets into indecomposable summands by induction on
+total dimension. Choose representatives $T$ of the finitely many
+isomorphism classes occurring. The nonunits of $\End(T)$ form an ideal
+$J_T$. Indeed eventual kernel and image split $T$ for every endomorphism,
+so a nonunit is nilpotent. Composition on either side preserves
+noninvertibility in finite dimension. If two nonunits summed to a
+unit, multiplication by its inverse would express the identity as the
+sum of two nilpotents, impossible since one minus a nilpotent is invertible.
+
+For each $T$ make $g:T\to Y$ with one component per basis vector of
+$\Hom(T,T')$ for each other representative $T'$, and one per basis
+vector of $J_T$ with target $T$. Take the cokernel $Z$ vertex by vertex.
+The map $\Hom(Y,A)\to\Hom(T,A)$ given by composition with $g$ has
+kernel $\Hom(Z,A)$. On each copy of $T'$ its image is all maps by
+construction. On each copy of $T$ the image is $J_T$, since an
+invertible composite through a different indecomposable would split
+off a copy of $T$ there. Consequently
+\[
+ \dim\Hom(T,A)-\dim\Hom(Y,A)+\dim\Hom(Z,A)
+       =\operatorname{mult}_T(A)\dim(\End(T)/J_T).
+\]
+The last factor is positive. Equation~\eqref{hom} therefore gives equal
+multiplicities, hence an isomorphism, exactly \eqref{iso}.
+\end{proof}
+
+\topic{Decision and transmission}
+Solve \eqref{iso} as a homogeneous rational system ignoring invertibility.
+In basis parameters of the solution space form the product of all
+block determinants. Its degree is at most $2dM$. An invertible family
+exists exactly when this polynomial is nonzero. Testing the grid
+$\{0,\ldots,2dM\}$ in each parameter suffices by successive univariate
+interpolation. For rational gains take $d=1$. No efficiency claim is
+needed.
+
+For a direct protocol take independent digits of side $D_0$ in the field
+basis at each source. Apply $S_r$ in rational coordinates to the exact
+relay observation. Equation~\eqref{iso} makes the result $B$ applied
+to the $T_i$-transformed source symbols. Each destination inverts its
+own $T_i$. Every observed scalar costs at most $d\log D_0+O(1)$ by
+clearing denominators, and source $i$ delivers $dm_i\log D_0$ bits per
+batch. The pipeline of Section~\ref{suff} and Theorem~\ref{causal}
+give the claimed endpoint. These changes of coordinates need only
+be $\Q$-linear, even when $K$ is a proper extension of $\Q$.
+
+\section{Scalar links and polynomial identities}\label{scalar}
+When every port has dimension one there are equally many users and
+relays, say $K$. Draw an edge $i$--$r$ for each nonzero entry of $H$.
+For two arrays of this support choose a common spanning forest. Scale
+rows and columns of each array separately by nonzero factors to make
+all forest entries one, proceeding from a root in each tree.
+
+\begin{theorem}\label{scalarthm}
+Full throughput holds exactly when the hops are invertible, $H$ and
+$B=G^{-1}$ have the same support, and on each component the ordered
+nonzero normalized entries $h=(h_{ri})$ and $b=(b_{ri})$ satisfy
+\[
+                p(h)=0\quad\Longleftrightarrow\quad p(b)=0
+                \qquad\text{for every rational polynomial }p.
+\]
+Equivalently the last condition requires an isomorphism
+$\Q(h)\to\Q(b)$ taking each $h_{ri}$ to $b_{ri}$ on its component.
+Different components need not use the same isomorphism.
+\end{theorem}
+\begin{proof}
+The equivalence follows by taking the quotient of the polynomial
+ring by the common evaluation kernel, then passing to fractions.
+Row and column scalings preserve all copied ranks. Each minor within
+a component of a normalized test is a rational polynomial in its
+entries. Thus the stated condition gives equal ranks component by
+component, proving sufficiency by Theorem~\ref{main}.
+
+For necessity invertibility and equal support follow from
+Theorem~\ref{main} by testing one position at a time. Use the sets of
+Lemma~\ref{modellemma}. Write $Z_i=P_i E$, suppressing zero coordinates.
+These label sets have exponent one, with fibres over each entry at most
+$L^{o(1)}$. A dense subset of $\prod_i Z_i$ consists of the joint
+labels in $E$. On it the row sums of the paired labels with coefficients
+$\operatorname{diag}(H_{ri},B_{ri})$ have exponent one, being isomorphic
+to $Q_rE$. Rescale the two label coordinates inversely to their
+respective column scalings and rescale row sums by their row scalings.
+The counts persist with coefficients $M_{ri}=\operatorname{diag}(h_{ri},b_{ri})$
+on the common support.
+
+\topic{Full pair sums}
+There are subsets $C_i\subseteq Z_i$ of exponent one such that whenever
+distinct columns $i,j$ meet row $r$,
+\begin{equation}\label{pairs}
+                     |M_{ri}C_i+M_{rj}C_j|\le L^{1+o(1)} .
+\end{equation}
+To see this, take two independent uniform tuples from the product of
+label sets. If the joint labels have density $\rho$, the probability
+that all $2^K$ mixed corners belong to the joint labels is at least
+$\rho^{2^K}$. Duplicate one coordinate at a time, conditioning on the
+others and using the mean-square inequality. Fix a base tuple retaining
+a dense set of opposite tuples. On these tuples every two-column
+partial sum has exponent at most one by fixing all other coordinates
+at the base.
+
+Process each row and incident pair successively. In the current dense
+set of tuples, discard pairs with fewer than half the average number of
+completions over all pairs in $Z_i\times Z_j$. At least half the tuples
+remain, and each surviving pair has at least $L^{K-2-o(1)}$ completions.
+Map the two vertex sets by the invertible $M_{ri},M_{rj}$. The graph
+has edge exponent two and restricted sum exponent at most one.
+Lemma~\ref{walk} selects subsets satisfying \eqref{pairs} and retaining
+edge exponent two. Restrict the tuples accordingly. The completion
+bound preserves density and all earlier sum bounds persist. Finally
+take the coordinate projections of the surviving tuples. This proves
+\eqref{pairs}.
+
+\topic{Propagation along a tree}
+Use independent uniform labels on $C_i$ and set $\lambda=\log L$.
+For laws of entropy $\lambda+o(\lambda)$ write $X\sim Y$ if independent
+representatives have $\ent(X-Y)=\lambda+o(\lambda)$. We recall the
+elementary entropy estimates behind this argument, in the setting of
+additive entropy inequalities \cite{Tao}. For independent $X,Y,Z$,
+\[
+              \ent(X-Z)+\ent(Y)\le\ent(X-Y)+\ent(Y-Z).
+\]
+Indeed the two differences determine $X-Z$ and, given $X,Z$, still
+carry $\ent(Y)$ bits. This proves transitivity. If $X\sim Y$, independent
+copies $X_1,X_2$ also satisfy
+\[
+ \ent(X_1+X_2)\le\ent(X_1-Y+X_2)
+                    \le 2\ent(X-Y)-\ent(Y).
+\]
+The second inequality follows by data processing of the information
+about $X_2$ through $X_2-Y$. Thus $X\sim -X$, and signs can be
+switched in any such relation by transitivity and symmetry. The
+same conclusion follows starting with a small sum, by replacing $Y$
+by $-Y$.
+
+In a component with at least two columns, two columns meeting through
+forest edges have equivalent labels by \eqref{pairs}. These adjacencies
+connect all columns of the tree. Each nonforest edge shares its row
+with a forest edge. Its map applied to its label is therefore equivalent
+to a tree label. Since invertible maps preserve the relation, for one
+representative $Z$ and independent copy $Z'$ every edge map $M$ satisfies
+\begin{equation}\label{admissible}
+                      \ent(Z+MZ')=\lambda+o(\lambda).
+\end{equation}
+
+\topic{Polynomial closure}
+The identity and its negative satisfy \eqref{admissible}. For maps
+$P,Q$ satisfying it, take independent copies $Z_1,Z_2,Z'$.
+The pair $(Z_1+PZ',Z_2+QZ')$ has $o(\lambda)$ mutual information
+with $Z'$ by conditional independence and subadditivity. Its sum or
+difference therefore has entropy at most
+$\ent(Z_1\pm Z_2)+o(\lambda)=\lambda+o(\lambda)$. Dropping the independent
+term $\pm Z_2$ cannot increase entropy, proving closure under $P\pm Q$.
+For products use
+\[
+ \ent(Z_1+PQZ')\le\ent(Z_1+PZ_2+PQZ')
+       \le\ent(Z_1+PZ_2)+\ent(Z_2+QZ')-\ent(Z_2),
+\]
+by data processing through $Z_2+QZ'$ for information about $Z'$.
+All lower bounds follow by conditioning on $Z'$. Thus
+$\operatorname{diag}(p(h),p(b))$ satisfies \eqref{admissible} for
+each integer polynomial $p$.
+
+If just the first diagonal entry vanishes, the first output has
+entropy $\lambda+o(\lambda)$ by the small fibres of $Z$. Even given
+all of $Z$ the second has entropy $\lambda+o(\lambda)$ from the
+independent copy. This contradicts \eqref{admissible}. Interchanging
+entries excludes the other case. Clear denominators for rational
+polynomials. With only one column all normalized gains are one.
+This proves necessity for every choice of forest.
+\end{proof}
+
+\topic{Direct scalar construction}
+The field map also gives a direct transmission scheme. Write the normalized
+matrices as $H'=D H E$ and $B'=F B J$ with diagonal factors. On each
+component take successive monomial spans in its entries of $H'$ of
+dimensions $q$ and $q'\le(1+\eps)q$, as in Section~\ref{suff}. In the
+first space form each $x_i$ with independent uniform integer digits of
+side $D_0$. Send $Ex$ and multiply the observations by $D$. At its own
+coordinate each relay applies the component isomorphism $\phi$ to
+$H'x$. This gives $B'\phi(x)$. Transmitting $F^{-1}B'\phi(x)$ gives
+$J\phi(x)$ at the destinations, so each recovers its digits.
+Choose $D_0$ separately in each component so $q\log D_0=L+O(1)$ for
+a common large $L$. Both hops cost at most $(1+\eps)L+O(1)$ per scalar
+by denominator clearing, since $\phi$ takes a rational basis to a
+rational basis. Pipelining gives one degree per user in the limit.
+
+For the fully supported two-user example of Section~\ref{intro}, take
+the three edges other than $(2,2)$ as the tree. The sole remaining
+normalized gain is the cross ratio. Its evaluation kernel is zero for
+a transcendental number and generated by the minimal polynomial for
+an algebraic number. This gives the stated dichotomy.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{6pt}
+\bibitem{G} M. Grenfell.
+\href{https://github.com/macklpgr/constant-interference/releases/tag/v1.0.0}{Degrees of freedom for every constant real Gaussian interference channel}.
+Preprint, v1.0.0, 2026. Lemma~2 and Section~3, especially (4), pp.~2--4.
+\bibitem{AND} I. Shomorony and A. S. Avestimehr.
+Degrees of freedom of two-hop wireless networks: \textquotedblleft Everyone gets the entire cake\textquotedblright.
+\arx{1210.2143v2}, 2013.
+\bibitem{cut} I. Shomorony and A. S. Avestimehr.
+A generalized cut-set bound for deterministic multi-flow networks and its applications.
+\arx{1404.4995v1}, 2014.
+\bibitem{SKJ} H. Sun, S. R. Krishnamurthy and S. A. Jafar.
+Rank matching for multihop multiflow. \arx{1405.0724v2}, 2014.
+\bibitem{YSJ} B. Yuan, H. Sun and S. A. Jafar.
+Replication-based outer bounds and the optimality of
+\textquotedblleft Half the Cake\textquotedblright\ for rank-deficient
+MIMO interference networks. \arx{1510.05725}, 2015.
+\bibitem{SB} D. Stotz and H. B\"olcskei.
+Characterizing degrees of freedom through additive combinatorics.
+\arx{1506.01866v1}, 2015.
+\bibitem{AK} M. Anand and P. R. Kumar.
+A digital interface for Gaussian relay and interference networks: Lifting codes from the discrete superposition model.
+\arx{1005.0167v2}, 2011.
+\bibitem{noise} I. Shomorony and A. S. Avestimehr.
+Worst-case additive noise in wireless networks. \arx{1202.2687v4}, 2013.
+\bibitem{IQS} G. Ivanyos, Y. Qiao and K.~V. Subrahmanyam.
+Non-commutative Edmonds' problem and matrix semi-invariants.
+\arx{1508.00690v2}, 2016.
+\bibitem{Petridis} G. Petridis.
+New proofs of Pl\"unnecke-type estimates for product sets in groups.
+\arx{1101.3507v3}, 2011.
+\bibitem{Aus} M. Auslander. Representation theory of finite-dimensional algebras.
+In \emph{Algebraists' Homage: Papers in Ring Theory and Related Topics},
+Contemporary Mathematics \textbf{13}, American Mathematical Society, 1982, 27--39.
+\bibitem{FNS} T. A. Forbregd, N. M. Nornes and S. O. Smal\o.
+\href{https://doi.org/10.1016/j.jalgebra.2009.12.031}{Partial orders on representations of algebras}.
+\emph{Journal of Algebra} \textbf{323} (2010), 2058--2062.
+\bibitem{DKMV} H. Derksen, I. Klep, V. Makam and J. Vol\v ci\v c.
+Ranks of linear matrix pencils separate simultaneous similarity orbits.
+\arx{2109.09418v2}, 2023.
+\bibitem{Tao} T. Tao. Sumset and inverse sumset theorems for Shannon entropy.
+\arx{0906.4387v5}, 2020.
+\end{thebibliography}
+\endgroup
+\end{document}
