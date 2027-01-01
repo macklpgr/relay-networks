@@ -20,7 +20,13 @@ Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
 ## Additional Lean checks
 
-Lean checks the one-leaf extraction, four-corner counts, multiplicity filtering and the subsequent image and rank counts. Construction of the finite model, iteration over leaves, limits and private quotients remain written arguments. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+Lean checks the one-leaf extraction, four-corner counts, multiplicity filtering and the subsequent image and rank counts. The later proof below includes the private quotients. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+
+## Further Lean results
+
+Lean proves the equivalence between equality of all rationally replicated ranks and the complementary row and joint off-diagonal rank tests for invertible arrays over a characteristic-zero field. It derives this criterion from finite counting hypotheses. Constructing the finite models, taking limits and proving the operational theorem remain outside Lean.
+
+[Proof guide and replay](lean/extension/README.md) · [Axiom report](lean/extension/audit.txt)
 
 ## Provenance
 
